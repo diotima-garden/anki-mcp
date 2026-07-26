@@ -207,6 +207,8 @@ checked out at `plugins/anki-mcp`, its skills load namespaced as `anki-mcp:<name
 | Skill | Invocation | What |
 |---|---|---|
 | `process-user-feedback-on-deck` | user-invocable | Orchestrates the feedback loop above end-to-end: extract.py → edit.py (drives a `claude -p` edit) → confirm.py → apply.py. Used by the monorepo's `/pipe:tackle-feedback-on-grove` pipeline. |
+| `add-cards-to-deck` | internal (worker) | Generates cards from a resolved deck context + input and pushes them. Grove-blind — takes a deck name, context file, and input. Used by the monorepo's `/pipe:add-cards-to-grove` pipeline. |
+| `generate-cards` | internal (fork) | Pure generator — turns deck context + note types + input into card blocks, no side effects. Forked by `add-cards-to-deck`. |
 
 ---
 
@@ -230,11 +232,13 @@ plugins/anki-mcp/
 ├── .claude-plugin/
 │   └── plugin.json         Plugin manifest — exposes skills/ as anki-mcp:<name>
 ├── skills/
-│   └── process-user-feedback-on-deck/  User-invocable — orchestrates the feedback loop
-│       ├── extract.py                  CLI — finds pending feedback, writes edit-input file
-│       ├── edit.py                     CLI — drives a claude -p edit, writes edit-output file
-│       ├── confirm.py                  CLI — prints the proposed diff for user approval
-│       └── apply.py                    CLI — applies confirmed edits, clears user_feedback
+│   ├── process-user-feedback-on-deck/  User-invocable — orchestrates the feedback loop
+│   │   ├── extract.py                  CLI — finds pending feedback, writes edit-input file
+│   │   ├── edit.py                     CLI — drives a claude -p edit, writes edit-output file
+│   │   ├── confirm.py                  CLI — prints the proposed diff for user approval
+│   │   └── apply.py                    CLI — applies confirmed edits, clears user_feedback
+│   ├── add-cards-to-deck/              Internal worker — generates + pushes cards (pipeline-only)
+│   └── generate-cards/                 Internal fork — pure card generator, no side effects
 ├── server.py       Entry point — sets sys.path, imports core + tools, runs mcp
 ├── launcher.py     Anki process lifecycle (ensure_anki_running)
 ├── core.py         Shared state: mcp instance, _call(), FLAGS, _log

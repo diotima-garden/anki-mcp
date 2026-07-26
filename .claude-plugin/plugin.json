@@ -1,5 +1,5 @@
 {
   "name": "anki-mcp",
-  "description": "Anki MCP integration — deck operations, managed note types, feedback-driven card edits",
+  "description": "Anki MCP integration — deck operations, managed note types, card generation, and feedback-driven card edits",
   "version": "1.0.0"
 }
