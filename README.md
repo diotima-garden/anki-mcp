@@ -24,10 +24,10 @@ loop. No grove path, no deck name, no pipeline invocation spelled out:
 ```
 
 That plain sentence resolves through `/pipe:tackle-feedback-on-grove`: read the grove's
-`context.md` to find its deck spec, compile it, sync Anki, fuzzy-match the deck name
+context file to find its deck spec, compile it, sync Anki, fuzzy-match the deck name
 (`Español`), back it up, then extract every card carrying pending `user_feedback`:
 
-![Pipeline kickoff: skill load, context.md read, context compile, and an Anki sync — all triggered by the one-line request](assets/feedback-01-invoke.png)
+![Pipeline kickoff: skill load, context read, context compile, and an Anki sync — all triggered by the one-line request](assets/feedback-01-invoke.png)
 
 This run turned up two cards. `confirm.py` prints each one's instruction next to its
 before/after diff before anything touches the collection — a hint field feedback called
