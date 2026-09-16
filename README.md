@@ -102,7 +102,7 @@ startup):
   Anki. User-authored only; the server only ever clears it, never sets it.
 - `log` — append-only JSON history of every diffed field change.
 
-Config shape (`groves/managed-models.json` in the monorepo):
+Config shape (`system/managed-models.json` in the monorepo):
 ```json
 {
   "managed_note_types": [
@@ -147,7 +147,7 @@ repo is checked out (here: `plugins/anki-mcp`):
     "anki": {
       "type": "stdio",
       "command": "plugins/anki-mcp/.venv/bin/python3",
-      "args": ["plugins/anki-mcp/server.py", "--managed-config", "groves/managed-models.json"]
+      "args": ["plugins/anki-mcp/server.py", "--managed-config", "system/managed-models.json"]
     }
   }
 }
