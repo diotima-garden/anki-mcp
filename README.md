@@ -134,10 +134,12 @@ below).
 **Create the venv and install the MCP SDK (one-time):**
 ```
 python3 -m venv <this anki-mcp directory>/.venv
-<this anki-mcp directory>/.venv/bin/pip install mcp
+<this anki-mcp directory>/.venv/bin/pip install -r <this anki-mcp directory>/requirements.txt
 ```
 
-The venv is gitignored — run after cloning or on a fresh machine.
+The venv is gitignored — run after cloning or on a fresh machine. Use the requirements
+file, not a bare `pip install mcp`: it pins `mcp<2`, since mcp 2.x removed the
+`FastMCP` import the server is built on and the server won't start.
 
 **Register the server** in your project's `.mcp.json`, adjusting paths to wherever this
 repo is checked out (here: `plugins/anki-mcp`):

@@ -1,0 +1,3 @@
+# mcp 2.x renamed FastMCP (core.py imports mcp.server.fastmcp); pinned below 2
+# until the server is ported. 1.28.1 is the version this server runs on daily.
+mcp>=1.28,<2
